@@ -32,87 +32,125 @@
         }
     </script>
 </head>
-<body class="bg-washi text-sumi font-sans min-h-screen py-10 px-4">
+<body class="bg-washi text-sumi font-sans min-h-screen py-8 px-4">
 
-    <div class="max-w-lg mx-auto bg-white/90 border border-kinpaku/50 rounded-3xl shadow-xl p-6 sm:p-8">
-        <!-- Header -->
-        <div class="text-center mb-6">
+    <div class="max-w-3xl mx-auto space-y-6">
+
+        <!-- HEADER -->
+        <div class="text-center mb-2">
             <p class="text-[11px] uppercase tracking-[0.25em] text-torii font-semibold mb-1">Vespera Invitation</p>
             <h1 class="font-japan text-2xl sm:text-3xl font-bold text-sumi">Generator Link Tamu</h1>
             <p class="text-xs text-sumi-muted mt-1">Tema Japanese • Kenji &amp; Sakura</p>
         </div>
 
-        <!-- Form Input -->
-        <div class="space-y-4">
-            <div>
-                <label class="block text-xs font-semibold text-sumi mb-1.5">URL Dasar Undangan</label>
-                <input type="text" id="base-url" value="https://undangan-pernikahan-japanesetheme.vercel.app"
-                       class="w-full px-4 py-2.5 rounded-xl bg-washi border border-kinpaku/50 text-xs text-sumi focus:outline-none focus:border-torii">
-            </div>
+        <!-- 1. PENGATURAN URL DASAR -->
+        <div class="bg-white/95 border border-kinpaku/40 rounded-2xl shadow-sm p-5 sm:p-6">
+            <h2 class="text-sm sm:text-base font-bold text-sumi mb-3">1. Pengaturan Link Undangan</h2>
+            <label class="block text-xs font-medium text-sumi-muted mb-1.5">URL Dasar Undangan</label>
+            <input type="text" id="base-url" value="https://undangan-pernikahan-japanesetheme.vercel.app"
+                   oninput="saveBaseUrl()"
+                   class="w-full px-4 py-2.5 rounded-xl bg-washi border border-kinpaku/50 text-xs sm:text-sm text-sumi focus:outline-none focus:border-torii">
+        </div>
 
-            <div>
-                <label class="block text-xs font-semibold text-sumi mb-1.5">Nama Tamu Undangan</label>
-                <input type="text" id="guest-name" placeholder="Contoh: Budi Santoso & Partner"
-                       oninput="generateResult()"
-                       class="w-full px-4 py-2.5 rounded-xl bg-washi border border-kinpaku/50 text-sm text-sumi focus:outline-none focus:border-torii">
-            </div>
+        <!-- 2. MASUKKAN DAFTAR NAMA TAMU (BULK) -->
+        <div class="bg-white/95 border border-kinpaku/40 rounded-2xl shadow-sm p-5 sm:p-6">
+            <h2 class="text-sm sm:text-base font-bold text-sumi border-b border-kinpaku/25 pb-3 mb-4">2. Masukkan Daftar Nama Tamu</h2>
+            <label class="block text-xs font-medium text-sumi-muted mb-2">Ketik atau Tempel Daftar Nama (1 baris = 1 tamu)</label>
+            <textarea id="bulk-names" rows="5"
+                      placeholder="Contoh:&#10;Budi Santoso & Partner&#10;Dr. Rina Wijaya&#10;Keluarga Besar Bpk. Ahmad"
+                      class="w-full px-4 py-3 rounded-xl bg-washi/60 border border-kinpaku/50 text-sm text-sumi leading-relaxed focus:outline-none focus:border-torii mb-4"></textarea>
 
-            <div>
-                <label class="block text-xs font-semibold text-sumi mb-1.5">Link Undangan Khusus</label>
-                <div class="flex gap-2">
-                    <input type="text" id="result-link" readonly
-                           class="w-full px-3 py-2.5 rounded-xl bg-sakura-light/60 border border-sakura text-xs text-torii font-medium focus:outline-none">
-                    <button onclick="copyField('result-link', 'Link berhasil disalin!')"
-                            class="bg-torii hover:bg-torii-dark text-white text-xs font-semibold px-4 rounded-xl shrink-0 transition cursor-pointer">
-                        Salin
-                    </button>
-                </div>
-            </div>
-
-            <div>
-                <label class="block text-xs font-semibold text-sumi mb-1.5">Teks Pengantar WhatsApp</label>
-                <textarea id="wa-message" rows="8" readonly
-                          class="w-full px-4 py-3 rounded-xl bg-washi border border-kinpaku/50 text-xs text-sumi leading-relaxed focus:outline-none"></textarea>
-            </div>
-
-            <!-- Action Buttons -->
-            <div class="grid grid-cols-2 gap-3 pt-2">
-                <button onclick="copyField('wa-message', 'Teks undangan disalin!')"
-                        class="w-full bg-sumi hover:bg-black text-white text-xs font-semibold py-3 rounded-xl transition cursor-pointer">
-                    Salin Teks WA
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <button onclick="addBulkGuests()"
+                        class="bg-torii hover:bg-torii-dark text-white text-xs sm:text-sm font-semibold px-6 py-2.5 rounded-xl shadow transition cursor-pointer">
+                    + Buat Link Tamu
                 </button>
-                <button onclick="sendWhatsApp()"
-                        class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold py-3 rounded-xl transition cursor-pointer">
-                    Kirim via WhatsApp
+                <button onclick="clearAllGuests()"
+                        class="bg-white hover:bg-red-50 text-red-600 border border-red-200 text-xs sm:text-sm font-medium px-5 py-2.5 rounded-xl transition cursor-pointer">
+                    Hapus Semua Daftar
                 </button>
             </div>
         </div>
+
+        <!-- 3. DAFTAR LINK SIAP KIRIM -->
+        <div class="bg-white/95 border border-kinpaku/40 rounded-2xl shadow-sm p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                <div>
+                    <h2 class="text-sm sm:text-base font-bold text-sumi">3. Daftar Link Siap Kirim</h2>
+                    <p class="text-xs text-sumi-muted mt-0.5">
+                        Total: <span id="total-count" class="font-bold text-torii">0</span> tamu •
+                        Terkirim: <span id="sent-count" class="font-bold text-emerald-600">0</span>
+                    </p>
+                </div>
+                <input type="text" id="search-input" oninput="renderGuests()" placeholder="Cari nama tamu..."
+                       class="w-full sm:w-56 px-3.5 py-2 rounded-xl bg-washi border border-kinpaku/50 text-xs text-sumi focus:outline-none focus:border-torii">
+            </div>
+
+            <div id="guest-list" class="space-y-3">
+                <!-- Item tamu dirender lewat JavaScript -->
+            </div>
+        </div>
+
     </div>
 
-    <!-- Toast Notifikasi -->
-    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 bg-sumi text-white text-xs font-semibold px-5 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-300">
-        Berhasil disalin!
+    <!-- TOAST NOTIFIKASI -->
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-sumi text-white text-xs font-semibold px-5 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-300">
+        Berhasil!
     </div>
 
     <script>
-        function generateResult() {
-            const baseUrl = document.getElementById('base-url').value.trim().replace(/\/+$/, '');
-            const guestName = document.getElementById('guest-name').value.trim() || 'Bapak/Ibu/Saudara/i';
-            const encodedName = encodeURIComponent(guestName);
-            const fullLink = `${baseUrl}/?to=${encodedName}`;
+        const STORAGE_KEY = 'vespera_japanese_guests_v1';
+        const URL_KEY = 'vespera_japanese_base_url';
 
-            document.getElementById('result-link').value = fullLink;
+        let guests = [];
 
-            const message = `Assalamu'alaikum Wr. Wb.
+        // Muat data tersimpan dari localStorage saat halaman dibuka
+        function init() {
+            const savedUrl = localStorage.getItem(URL_KEY);
+            if (savedUrl) {
+                document.getElementById('base-url').value = savedUrl;
+            }
+            const savedGuests = localStorage.getItem(STORAGE_KEY);
+            if (savedGuests) {
+                try {
+                    guests = JSON.parse(savedGuests);
+                } catch (e) {
+                    guests = [];
+                }
+            }
+            renderGuests();
+        }
+
+        function saveBaseUrl() {
+            const url = document.getElementById('base-url').value.trim();
+            localStorage.setItem(URL_KEY, url);
+            renderGuests();
+        }
+
+        function saveGuests() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(guests));
+        }
+
+        function getBaseUrl() {
+            return document.getElementById('base-url').value.trim().replace(/\/+$/, '');
+        }
+
+        function buildLink(name) {
+            return `${getBaseUrl()}/?to=${encodeURIComponent(name)}`;
+        }
+
+        function buildMessage(name) {
+            const link = buildLink(name);
+            return `Assalamu'alaikum Wr. Wb.
 Bismillahirahmanirrahim.
 
-Tanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i *${guestName}* untuk menghadiri acara pernikahan kami:
+Tanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i *${name}* untuk menghadiri acara pernikahan kami:
 
 *Kenji Takahashi & Sakura Aoyama*
 Minggu, 14 Februari 2027
 
 Berikut tautan undangan digital kami:
-${fullLink}
+${link}
 
 Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
 
@@ -121,22 +159,156 @@ Terima kasih.
 
 Kami yang berbahagia,
 *Kenji & Sakura*`;
-
-            document.getElementById('wa-message').value = message;
         }
 
-        function copyField(elementId, toastText) {
-            const el = document.getElementById(elementId);
-            el.select();
-            el.setSelectionRange(0, 99999);
-            navigator.clipboard.writeText(el.value);
-            showToast(toastText);
+        // Tambah banyak tamu sekaligus (1 baris = 1 tamu)
+        function addBulkGuests() {
+            const textarea = document.getElementById('bulk-names');
+            const lines = textarea.value.split('\n').map(l => l.trim()).filter(l => l.length > 0);
+
+            if (lines.length === 0) {
+                showToast('Ketik atau tempel minimal 1 nama tamu.');
+                return;
+            }
+
+            lines.forEach(name => {
+                guests.push({
+                    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+                    name: name,
+                    sent: false
+                });
+            });
+
+            textarea.value = '';
+            saveGuests();
+            renderGuests();
+            showToast(`${lines.length} tamu berhasil ditambahkan!`);
         }
 
-        function sendWhatsApp() {
-            const text = document.getElementById('wa-message').value;
-            const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
-            window.open(url, '_blank');
+        // Toggle status terkirim manual lewat checklist
+        function toggleSent(id) {
+            const guest = guests.find(g => g.id === id);
+            if (!guest) return;
+            guest.sent = !guest.sent;
+            saveGuests();
+            renderGuests();
+        }
+
+        // Kirim WhatsApp + otomatis tandai checklist terkirim
+        function sendWhatsApp(id) {
+            const guest = guests.find(g => g.id === id);
+            if (!guest) return;
+
+            const text = buildMessage(guest.name);
+            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+
+            guest.sent = true;
+            saveGuests();
+            renderGuests();
+        }
+
+        function copyText(id) {
+            const guest = guests.find(g => g.id === id);
+            if (!guest) return;
+            navigator.clipboard.writeText(buildMessage(guest.name));
+            showToast(`Teks WA untuk ${guest.name} disalin!`);
+        }
+
+        function copyLink(id) {
+            const guest = guests.find(g => g.id === id);
+            if (!guest) return;
+            navigator.clipboard.writeText(buildLink(guest.name));
+            showToast(`Link untuk ${guest.name} disalin!`);
+        }
+
+        function deleteGuest(id) {
+            guests = guests.filter(g => g.id !== id);
+            saveGuests();
+            renderGuests();
+        }
+
+        function clearAllGuests() {
+            if (guests.length === 0) return;
+            if (confirm('Hapus semua daftar tamu yang sudah dibuat?')) {
+                guests = [];
+                saveGuests();
+                renderGuests();
+                showToast('Semua daftar tamu dihapus.');
+            }
+        }
+
+        function renderGuests() {
+            const container = document.getElementById('guest-list');
+            const query = document.getElementById('search-input').value.trim().toLowerCase();
+
+            const sentCount = guests.filter(g => g.sent).length;
+            document.getElementById('total-count').textContent = guests.length;
+            document.getElementById('sent-count').textContent = sentCount;
+
+            const filtered = guests.filter(g => g.name.toLowerCase().includes(query));
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8 text-xs text-sumi-muted border border-dashed border-kinpaku/40 rounded-2xl">
+                        ${guests.length === 0 ? 'Belum ada daftar tamu. Tambahkan di kolom di atas.' : 'Nama tamu tidak ditemukan.'}
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(guest => {
+                const link = buildLink(guest.name);
+                const cardClass = guest.sent
+                    ? 'bg-emerald-50/60 border-emerald-200'
+                    : 'bg-white border-kinpaku/35';
+
+                return `
+                    <div class="${cardClass} border rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition">
+                        <div class="flex items-start gap-3 min-w-0">
+                            <!-- Checklist Terkirim -->
+                            <input type="checkbox" ${guest.sent ? 'checked' : ''} onchange="toggleSent('${guest.id}')"
+                                   title="Tandai sudah dikirim"
+                                   class="mt-1 w-4 h-4 accent-emerald-600 rounded cursor-pointer shrink-0">
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="font-bold text-sm text-sumi truncate">${escapeHtml(guest.name)}</span>
+                                    ${guest.sent ? '<span class="text-[10px] font-semibold bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">✓ Terkirim</span>' : ''}
+                                </div>
+                                <a href="${link}" target="_blank" rel="noopener noreferrer"
+                                   class="block text-[11px] text-torii hover:underline truncate max-w-xs sm:max-w-sm mt-0.5">
+                                    ${escapeHtml(link)}
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Tombol Aksi -->
+                        <div class="flex items-center gap-1.5 flex-wrap sm:shrink-0">
+                            <button onclick="sendWhatsApp('${guest.id}')"
+                                    class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition cursor-pointer">
+                                Kirim WhatsApp
+                            </button>
+                            <button onclick="copyText('${guest.id}')"
+                                    class="bg-white hover:bg-washi text-sumi border border-stone-200 text-xs font-medium px-3 py-2 rounded-lg transition cursor-pointer">
+                                Salin Teks
+                            </button>
+                            <button onclick="copyLink('${guest.id}')"
+                                    class="bg-white hover:bg-washi text-sumi border border-stone-200 text-xs font-medium px-3 py-2 rounded-lg transition cursor-pointer">
+                                Salin Link
+                            </button>
+                            <button onclick="deleteGuest('${guest.id}')" title="Hapus"
+                                    class="text-stone-400 hover:text-red-500 px-2 py-1.5 text-base leading-none transition cursor-pointer">
+                                &times;
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[m]));
         }
 
         let toastTimer;
@@ -148,8 +320,7 @@ Kami yang berbahagia,
             toastTimer = setTimeout(() => t.classList.add('opacity-0'), 2200);
         }
 
-        // Inisialisasi awal saat halaman dibuka
-        generateResult();
+        init();
     </script>
 </body>
 </html>
