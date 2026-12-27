@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wedding of Kenji & Sakura — Vespera Invitation</title>
+
+    <!-- META OPEN GRAPH WHATSAPP -->
+    <meta name="description" content="Ketuk tautan ini untuk membuka undangan digital & konfirmasi kehadiran.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://vespera-japanese.vercel.app/">
+    <meta property="og:site_name" content="Vespera Invitation">
+    <meta property="og:title" content="The Wedding of Kenji & Sakura">
+    <meta property="og:description" content="Minggu, 14 Februari 2027 • Kepada Yth. Bapak/Ibu/Saudara/i, kami mengundang Anda untuk hadir di hari bahagia kami.">
+    <meta property="og:image" content="https://vespera-japanese.vercel.app/gambar/cover-japan.jpeg">
+
+    <!-- Google Fonts: Shippori Mincho (Klasik Jepang), Cormorant Garamond, Plus Jakarta Sans, Amiri -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Shippori+Mincho:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Shippori+Mincho:wght@400;600;700;800&family=Yuji+Syuku&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        washi: {
+                            DEFAULT: '#FAF6F0',
+                            warm: '#FFF9F5',
+                            soft: '#F3EAE0'
+                        },
+                        torii: {
+                            DEFAULT: '#C83E37',
+                            dark: '#A32D27',
+                            light: '#E05A53'
+                        },
+                        sakura: {
+                            DEFAULT: '#F2B8C2',
+                            light: '#FDE8EC',
+                            dark: '#D48A97'
+                        },
+                        sumi: {
+                            DEFAULT: '#2B2420',
+                            muted: '#6B5E56'
+                        },
+                        kinpaku: {
+                            DEFAULT: '#C9A66B',
+                            light: '#E3C896',
+                            dark: '#9E7D45'
+                        }
+                    },
+fontFamily: {
+    japan: ['"Yuji Syuku"', '"Shippori Mincho"', 'serif'],
+    serif: ['"Cormorant Garamond"', 'serif'],
+    sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+    arabic: ['"Amiri"', 'serif']
+}
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #FAF6F0; }
+        ::-webkit-scrollbar-thumb { background: #C83E37; border-radius: 10px; }
+
+        /* Animations */
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes pulseTorii {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(200, 62, 55, 0.45); }
+            50% { box-shadow: 0 0 0 14px rgba(200, 62, 55, 0); }
+        }
+
+        .animate-spin-disc { animation: spinSlow 8s linear infinite; }
+        .paused-spin { animation-play-state: paused; }
+        .btn-pulse-torii { animation: pulseTorii 2.4s infinite; }
+
+/* Animasi Melayang Halus untuk Cover */
+        @keyframes floatSoft {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        @keyframes fadeUpIn {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-float { animation: floatSoft 4.5s ease-in-out infinite; }
+        .stagger-1 { animation: fadeUpIn 0.9s ease forwards; }
+        .stagger-2 { opacity: 0; animation: fadeUpIn 0.9s ease 0.25s forwards; }
+        .stagger-3 { opacity: 0; animation: fadeUpIn 0.9s ease 0.5s forwards; }
+        .stagger-4 { opacity: 0; animation: fadeUpIn 0.9s ease 0.75s forwards; }
+
+        /* TRANSISI PINTU GESER SHOJI (Kiri & Kanan) */
+        .shoji-door {
+            transition: transform 1.35s cubic-bezier(0.76, 0, 0.24, 1);
+            will-change: transform;
+        }
+        #welcome-cover.doors-open #shoji-left {
+            transform: translateX(-102%);
+        }
+        #welcome-cover.doors-open #shoji-right {
+            transform: translateX(102%);
+        }
+        #cover-content-box {
+            transition: opacity 0.6s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #welcome-cover.doors-open #cover-content-box {
+            opacity: 0;
+            transform: scale(1.08);
+            pointer-events: none;
+        }
+        #welcome-cover.doors-finished {
+            pointer-events: none;
+            visibility: hidden;
+        }
+
+        /* Background Cover dengan efek sedikit zoom halus */
+        .bg-cover-half-left {
+            background-image: url('asset/Tema 1.jpeg');
+            background-size: 200% 100%;
+            background-position: left center;
+        }
+        .bg-cover-half-right {
+            background-image: url('asset/Tema 1.jpeg');
+            background-size: 200% 100%;
+            background-position: right center;
+        }
+
+        /* Background Images (Ubah nama file sesuai file Anda di folder gambar/) */
+        .bg-cover-arch {
+            background-image: url('asset/Tema 1.jpeg');
+            background-size: cover;
+            background-position: center;
+        }
+        .bg-showcase-temple {
+            background-image: url('asset/Tema 2.jpeg');
+            background-size: cover;
+            background-position: center;
+        }
+        .bg-main-fuji {
+            background-image: url('asset/Tema 3.jpeg');
+            background-size: cover;
+            background-position: center top;
+            background-attachment: fixed;
+        }
+
+        /* Kartu Kaca Lembut (Washi Glassmorphism) */
+        .washi-card {
+            background: rgba(255, 250, 245, 0.84);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(201, 166, 107, 0.45);
+            box-shadow: 0 10px 30px -10px rgba(43, 36, 32, 0.12);
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-washi text-sumi font-sans antialiased overflow-hidden selection:bg-sakura selection:text-sumi">
+
+    <!-- CANVAS KELOPAK BUNGA SAKURA JATUH -->
+    <canvas id="sakura-canvas" class="fixed inset-0 z-30 pointer-events-none w-full h-full"></canvas>
+
+<!-- 1. COVER PEMBUKA (PINTU GESER SHOJI + ARCH) -->
+    <div id="welcome-cover" class="fixed inset-0 z-50 flex items-center justify-center overflow-hidden">
+        
+        <!-- DAUN PINTU SHOJI KIRI -->
+        <div id="shoji-left" class="shoji-door fixed top-0 left-0 w-1/2 h-full bg-cover-half-left bg-washi border-r border-kinpaku/60 shadow-[10px_0_30px_rgba(43,36,32,0.2)]">
+            <div class="absolute inset-0 bg-washi-warm/15"></div>
+        </div>
+
+        <!-- DAUN PINTU SHOJI KANAN -->
+        <div id="shoji-right" class="shoji-door fixed top-0 right-0 w-1/2 h-full bg-cover-half-right bg-washi border-l border-kinpaku/60 shadow-[-10px_0_30px_rgba(43,36,32,0.2)]">
+            <div class="absolute inset-0 bg-washi-warm/15"></div>
+        </div>
+
+        <!-- KONTEN DEPAN (Rapi di tengah bingkai, tidak menabrak garis emas) -->
+        <div id="cover-content-box" class="relative z-10 max-w-xs w-full mx-6 px-5 py-8 text-center">
+            
+            <!-- Ikon Torii dengan Animasi Melayang & Bayangan Halus -->
+            <svg class="w-12 h-11 mx-auto mb-3 text-torii drop-shadow-[0_4px_8px_rgba(200,62,55,0.25)] animate-float stagger-1" viewBox="0 0 64 56" fill="currentColor">
+                <path d="M4 10 C18 14, 46 14, 60 10 L58 16 C45 19, 19 19, 6 16 Z"/>
+                <rect x="10" y="21" width="44" height="4" rx="1"/>
+                <rect x="16" y="16" width="5" height="36" rx="1"/>
+                <rect x="43" y="16" width="5" height="36" rx="1"/>
+                <rect x="29.5" y="16" width="5" height="7" rx="0.5"/>
+            </svg>
+
+            <p class="uppercase tracking-[0.26em] text-[10px] text-torii font-semibold mb-2 stagger-1">
+                Undangan Pernikahan
+            </p>
+
+            <h1 class="font-japan text-3xl sm:text-4xl text-sumi font-bold tracking-wide leading-tight mb-2 drop-shadow-[0_2px_4px_rgba(255,255,255,0.9)] stagger-2">
+                Kenji
+                <span class="block text-xl text-torii font-serif italic my-0.5">&amp;</span>
+                Sakura
+            </h1>
+
+            <p class="font-serif italic text-base text-sumi-muted mb-6 stagger-2">
+                Minggu, 14 Februari 2027
+            </p>
+
+            <!-- Kotak Nama Tamu dengan Efek Kaca Lebih Hidup -->
+            <div class="bg-white/75 backdrop-blur-md border border-kinpaku/60 rounded-2xl px-5 py-4 mb-6 shadow-[0_12px_32px_-8px_rgba(43,36,32,0.18)] stagger-3">
+                <p class="text-[10px] uppercase tracking-widest text-sumi-muted mb-1">Kepada Yth.</p>
+                <h2 id="guest-name-display" class="font-japan text-lg font-bold text-torii tracking-wide">
+                    Bapak/Ibu/Saudara/i
+                </h2>
+                <p class="text-[10px] text-sumi-muted mt-1 leading-snug">
+                    Mohon maaf apabila ada kesalahan penulisan nama/gelar
+                </p>
+            </div>
+
+            <!-- Tombol Buka Undangan -->
+            <button onclick="openInvitation()"
+                    class="btn-pulse-torii inline-flex items-center gap-2.5 bg-gradient-to-r from-torii-dark via-torii to-torii-light hover:brightness-110 text-white font-semibold text-xs uppercase tracking-wider px-7 py-3.5 rounded-full shadow-[0_10px_25px_rgba(200,62,55,0.4)] transition-all duration-300 transform hover:scale-105 cursor-pointer stagger-4">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+                <span>Buka Undangan</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         2. MAIN SPLIT-SCREEN LAYOUT (DESKTOP: 45% LEFT STICKY | 55% RIGHT SCROLL)
+    ====================================================================== -->
+    <div class="flex flex-col lg:flex-row min-h-screen w-full">
+
+        <!-- KOLOM KIRI: STICKY SHOWCASE (GAMBAR 2: KUIL, LAMPION & JEMBATAN MERAH) -->
+        <aside class="hidden lg:flex lg:w-[45%] h-screen sticky top-0 relative overflow-hidden bg-showcase-temple flex-col justify-between p-10 xl:p-12 border-r border-kinpaku/40">
+            <div class="absolute inset-0 bg-gradient-to-b from-washi-warm/30 via-transparent to-washi-warm/70"></div>
+            <div class="absolute inset-5 border border-kinpaku/50 rounded-3xl pointer-events-none"></div>
+
+            <!-- Header Atas -->
+            <div class="relative z-10 flex items-center justify-between px-3 pt-1">
+                <span class="font-japan text-sm tracking-widest text-torii font-bold">K &amp; S</span>
+                <span class="text-xs uppercase tracking-[0.22em] text-sumi font-serif font-semibold">14 . 02 . 2027</span>
+            </div>
+
+            <!-- Teks Bawah -->
+            <div class="relative z-10 px-3 pb-3">
+                <p class="uppercase tracking-[0.28em] text-xs text-torii font-semibold mb-1.5">The Wedding of</p>
+                <h2 class="font-japan text-4xl xl:text-5xl text-sumi font-bold leading-tight mb-3">
+                    Kenji &amp; Sakura
+                </h2>
+                <div class="w-20 h-0.5 bg-torii mb-4"></div>
+                <div class="washi-card rounded-2xl p-4 max-w-md">
+                    <p class="font-serif italic text-lg text-torii mb-1">
+                        "Ichi-go Ichi-e"
+                    </p>
+                    <p class="text-xs text-sumi-muted leading-relaxed">
+                        Setiap pertemuan adalah momen berharga yang hanya terjadi sekali seumur hidup. Kehadiran Anda adalah anugerah terindah bagi kami.
+                    </p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- KOLOM KANAN: KONTEN UNDANGAN (GAMBAR 1: MINIMALIS GUNUNG FUJI & TORII) -->
+        <main class="w-full lg:w-[55%] bg-main-fuji min-h-screen relative pb-28">
+            <div class="bg-washi-warm/45 min-h-screen">
+
+                <!-- SECTION A: HERO & COUNTDOWN -->
+                <section id="sec-home" class="pt-14 pb-14 px-6 sm:px-10 text-center">
+                    <p class="uppercase tracking-[0.28em] text-xs text-torii font-semibold mb-1.5">The Wedding of</p>
+                    <h1 class="font-japan text-3xl sm:text-5xl text-sumi font-bold mb-2">Kenji &amp; Sakura</h1>
+                    <p class="font-serif italic text-base sm:text-lg text-sumi-muted mb-7">Minggu, 14 Februari 2027</p>
+
+                    <!-- Bingkai Foto Utama (Arch) -->
+                    <div class="max-w-xs mx-auto mb-8 relative">
+                        <div class="aspect-[3/4] rounded-t-full rounded-b-3xl overflow-hidden border-2 border-kinpaku shadow-xl relative bg-white">
+                            <img src="asset/banner (3).jpg" alt="Kenji & Sakura" class="w-full h-full object-cover">
+                        </div>
+                        <div class="absolute -inset-2.5 rounded-t-full rounded-b-3xl border border-torii/30 pointer-events-none"></div>
+                    </div>
+
+                    <!-- Countdown Timer -->
+                    <div class="grid grid-cols-4 gap-2.5 sm:gap-3.5 max-w-md mx-auto mb-7">
+                        <div class="washi-card rounded-2xl py-3.5 px-2">
+                            <span id="cd-days" class="block font-japan text-2xl sm:text-3xl font-bold text-torii">00</span>
+                            <span class="text-[11px] uppercase tracking-wider text-sumi-muted">Hari</span>
+                        </div>
+                        <div class="washi-card rounded-2xl py-3.5 px-2">
+                            <span id="cd-hours" class="block font-japan text-2xl sm:text-3xl font-bold text-torii">00</span>
+                            <span class="text-[11px] uppercase tracking-wider text-sumi-muted">Jam</span>
+                        </div>
+                        <div class="washi-card rounded-2xl py-3.5 px-2">
+                            <span id="cd-minutes" class="block font-japan text-2xl sm:text-3xl font-bold text-torii">00</span>
+                            <span class="text-[11px] uppercase tracking-wider text-sumi-muted">Menit</span>
+                        </div>
+                        <div class="washi-card rounded-2xl py-3.5 px-2">
+                            <span id="cd-seconds" class="block font-japan text-2xl sm:text-3xl font-bold text-sumi">00</span>
+                            <span class="text-[11px] uppercase tracking-wider text-sumi-muted">Detik</span>
+                        </div>
+                    </div>
+
+                    <!-- Save to Google Calendar -->
+                    <a id="gcal-link" href="#" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 bg-torii hover:bg-torii-dark text-white text-xs sm:text-sm font-semibold px-6 py-3 rounded-full shadow-lg transition-all duration-300">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                        <span>Save the Date</span>
+                    </a>
+                </section>
+
+                <!-- SECTION B: KUTIPAN / AYAT -->
+                <section class="py-10 px-6 sm:px-10 reveal">
+                    <div class="washi-card rounded-3xl p-7 text-center">
+                        <p class="font-arabic text-xl sm:text-2xl leading-loose text-torii mb-3" dir="rtl">
+                            وَمِنْ اٰيٰتِهٖٓ اَنْ خَلَقَ لَكُمْ مِّنْ اَنْفُسِكُمْ اَزْوَاجًا لِّتَسْكُنُوْٓا اِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَّوَدَّةً وَّرَحْمَةً
+                        </p>
+                        <p class="font-serif italic text-sm sm:text-base text-sumi leading-relaxed mb-2">
+                            "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."
+                        </p>
+                        <span class="text-xs uppercase tracking-[0.2em] text-kinpaku-dark font-semibold">— QS. Ar-Rum : 21 —</span>
+                    </div>
+                </section>
+
+                <!-- SECTION C: PROFIL MEMPELAI -->
+                <section id="sec-mempelai" class="py-12 px-6 sm:px-10 text-center reveal">
+                    <p class="uppercase tracking-[0.26em] text-xs text-torii font-semibold mb-1">Mempelai</p>
+                    <h2 class="font-japan text-2xl sm:text-3xl font-bold text-sumi mb-3">Assalamu'alaikum Wr. Wb.</h2>
+                    <p class="text-xs sm:text-sm text-sumi-muted max-w-md mx-auto leading-relaxed mb-8">
+                        Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:
+                    </p>
+
+                    <!-- Mempelai Pria -->
+                    <div class="washi-card rounded-3xl p-7 mb-5">
+                        <div class="w-36 h-44 mx-auto mb-4 rounded-full overflow-hidden border-2 border-kinpaku p-1 bg-white shadow-md">
+                            <img src="asset/pria.jpg" alt="Kenji Takahashi" class="w-full h-full object-cover rounded-full">
+                        </div>
+                        <h3 class="font-japan text-2xl font-bold text-sumi mb-1">Kenji Takahashi, S.T.</h3>
+                        <p class="text-xs sm:text-sm text-sumi-muted leading-relaxed mb-3">
+                            Putra pertama dari<br>
+                            <strong class="text-sumi">Bapak Hiroshi Takahashi</strong> &amp; <strong class="text-sumi">Ibu Yumi Sato</strong>
+                        </p>
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-1.5 text-xs font-medium text-torii bg-sakura-light hover:bg-torii hover:text-white border border-sakura-dark/40 px-4 py-1.5 rounded-full transition">
+                            <span>@kenji.t</span>
+                        </a>
+                    </div>
+
+                    <span class="block font-serif italic text-3xl text-torii my-2">&amp;</span>
+
+                    <!-- Mempelai Wanita -->
+                    <div class="washi-card rounded-3xl p-7 mt-5">
+                        <div class="w-36 h-44 mx-auto mb-4 rounded-full overflow-hidden border-2 border-kinpaku p-1 bg-white shadow-md">
+                            <img src="asset/wanita.jpg" alt="Sakura Aoyama" class="w-full h-full object-cover rounded-full">
+                        </div>
+                        <h3 class="font-japan text-2xl font-bold text-sumi mb-1">Sakura Aoyama, S.Ds.</h3>
+                        <p class="text-xs sm:text-sm text-sumi-muted leading-relaxed mb-3">
+                            Putri kedua dari<br>
+                            <strong class="text-sumi">Bapak Haruto Aoyama</strong> &amp; <strong class="text-sumi">Ibu Hana Watanabe</strong>
+                        </p>
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-1.5 text-xs font-medium text-torii bg-sakura-light hover:bg-torii hover:text-white border border-sakura-dark/40 px-4 py-1.5 rounded-full transition">
+                            <span>@sakura.a</span>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- SECTION D: RANGKAIAN ACARA -->
+                <section id="sec-acara" class="py-12 px-6 sm:px-10 reveal">
+                    <div class="text-center mb-8">
+                        <p class="uppercase tracking-[0.26em] text-xs text-torii font-semibold mb-1">Waktu &amp; Tempat</p>
+                        <h2 class="font-japan text-2xl sm:text-3xl font-bold text-sumi">Rangkaian Acara</h2>
+                    </div>
+
+                    <div class="space-y-5">
+                        <div class="washi-card rounded-3xl p-7 text-center">
+                            <h3 class="font-japan text-2xl font-bold text-sumi mb-1">Akad Nikah</h3>
+                            <p class="text-xs uppercase tracking-widest text-torii font-semibold mb-4">Minggu, 14 Februari 2027</p>
+                            <div class="bg-white/70 rounded-2xl p-4 mb-5 border border-sakura text-xs sm:text-sm space-y-1.5">
+                                <p class="font-semibold text-torii">Pukul 08.00 – 10.00 WIB</p>
+                                <p class="text-sumi-muted leading-relaxed">
+                                    <strong class="text-sumi">Kyoto Garden Pavilion</strong><br>
+                                    Jl. Sakura Raya No. 88, Bandung
+                                </p>
+                            </div>
+                            <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-1.5 bg-torii hover:bg-torii-dark text-white text-xs font-semibold px-5 py-2.5 rounded-full transition">
+                                <span>Buka Google Maps</span>
+                            </a>
+                        </div>
+
+                        <div class="washi-card rounded-3xl p-7 text-center">
+                            <h3 class="font-japan text-2xl font-bold text-sumi mb-1">Resepsi Pernikahan</h3>
+                            <p class="text-xs uppercase tracking-widest text-torii font-semibold mb-4">Minggu, 14 Februari 2027</p>
+                            <div class="bg-white/70 rounded-2xl p-4 mb-5 border border-sakura text-xs sm:text-sm space-y-1.5">
+                                <p class="font-semibold text-torii">Pukul 11.00 – 14.00 WIB</p>
+                                <p class="text-sumi-muted leading-relaxed">
+                                    <strong class="text-sumi">Grand Ballroom Ryokan</strong><br>
+                                    Jl. Sakura Raya No. 88, Bandung
+                                </p>
+                            </div>
+                            <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-1.5 bg-torii hover:bg-torii-dark text-white text-xs font-semibold px-5 py-2.5 rounded-full transition">
+                                <span>Buka Google Maps</span>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION E: GALERI FOTO (AUTO LIGHTBOX) -->
+                <section id="sec-galeri" class="py-12 px-6 sm:px-10 reveal">
+                    <div class="text-center mb-8">
+                        <p class="uppercase tracking-[0.26em] text-xs text-torii font-semibold mb-1">Dokumentasi</p>
+                        <h2 class="font-japan text-2xl sm:text-3xl font-bold text-sumi">Galeri Mempelai</h2>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div onclick="openLightbox(this)" class="col-span-2 aspect-[16/10] rounded-2xl overflow-hidden border border-kinpaku/60 shadow-md cursor-pointer group">
+                            <img src="asset/prewed 3.jpg" alt="Galeri 1" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        </div>
+                        <div onclick="openLightbox(this)" class="aspect-[3/4] rounded-2xl overflow-hidden border border-kinpaku/60 shadow-md cursor-pointer group">
+                            <img src="asset/prewed4.jpg" alt="Galeri 2" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        </div>
+                        <div onclick="openLightbox(this)" class="aspect-[3/4] rounded-2xl overflow-hidden border border-kinpaku/60 shadow-md cursor-pointer group">
+                            <img src="asset/prewed6.jpg" alt="Galeri 3" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION F: AMPLOP DIGITAL -->
+                <section id="sec-gift" class="py-12 px-6 sm:px-10 reveal">
+                    <div class="washi-card rounded-3xl p-7 text-center">
+                        <p class="uppercase tracking-[0.26em] text-xs text-torii font-semibold mb-1">Wedding Gift</p>
+                        <h2 class="font-japan text-2xl sm:text-3xl font-bold text-sumi mb-2">Amplop Digital</h2>
+                        <p class="text-xs sm:text-sm text-sumi-muted mb-6">
+                            Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Jika ingin mengirimkan tanda kasih, dapat melalui:
+                        </p>
+
+                        <div class="space-y-4 text-left">
+                            <div class="bg-gradient-to-br from-torii to-torii-dark text-white rounded-2xl p-5 shadow-lg">
+                                <p class="font-bold tracking-wider text-base mb-3">BCA</p>
+                                <div class="flex items-center justify-between gap-2 mb-2">
+                                    <span class="font-mono text-lg font-bold tracking-widest">1234567890</span>
+                                    <button onclick="copyText('1234567890')" class="bg-white/20 hover:bg-white/30 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition cursor-pointer">
+                                        Salin
+                                    </button>
+                                </div>
+                                <p class="text-xs text-sakura-light">a.n. Kenji Takahashi</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION G: RSVP & UCAPAN (TERHUBUNG GOOGLE SHEETS) -->
+                <section id="sec-rsvp" class="py-12 px-6 sm:px-10 reveal">
+                    <div class="text-center mb-8">
+                        <p class="uppercase tracking-[0.26em] text-xs text-torii font-semibold mb-1">Konfirmasi &amp; Doa</p>
+                        <h2 class="font-japan text-2xl sm:text-3xl font-bold text-sumi">RSVP &amp; Ucapan</h2>
+                    </div>
+
+                    <form id="rsvp-form" onsubmit="handleWishSubmit(event)" class="washi-card rounded-3xl p-6 space-y-4 mb-6">
+                        <div>
+                            <label class="block text-xs font-semibold text-sumi mb-1">Nama Lengkap</label>
+                            <input type="text" id="wish-name" required placeholder="Masukkan nama Anda..."
+                                   class="w-full px-4 py-2.5 rounded-xl bg-white border border-kinpaku/50 text-sumi text-sm focus:outline-none focus:border-torii">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-sumi mb-1">Konfirmasi Kehadiran</label>
+                            <select id="wish-attendance"
+                                    class="w-full px-4 py-2.5 rounded-xl bg-white border border-kinpaku/50 text-sumi text-sm focus:outline-none focus:border-torii">
+                                <option value="Hadir">Hadir</option>
+                                <option value="Masih Ragu">Tidak Hadir</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-sumi mb-1">Ucapan &amp; Doa</label>
+                            <textarea id="wish-message" rows="3" required placeholder="Tulis doa restu untuk kedua mempelai..."
+                                      class="w-full px-4 py-2.5 rounded-xl bg-white border border-kinpaku/50 text-sumi text-sm focus:outline-none focus:border-torii"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-torii hover:bg-torii-dark text-white font-semibold text-sm py-3 rounded-xl shadow transition cursor-pointer">
+                            Kirim Ucapan &amp; Konfirmasi
+                        </button>
+                    </form>
+
+                    <div class="washi-card rounded-3xl p-5">
+                        <div class="flex items-center justify-between mb-3 px-1">
+                            <span class="text-xs font-bold uppercase tracking-wider text-torii">Doa Restu (<span id="wish-count">0</span>)</span>
+                            <span class="text-[11px] text-sumi-muted">Terbaru</span>
+                        </div>
+                        <div id="wishes-list" class="space-y-3 max-h-72 overflow-y-auto pr-1"></div>
+                    </div>
+                </section>
+
+                <!-- FOOTER -->
+                <footer class="pt-6 pb-12 px-6 text-center">
+                    <p class="font-japan text-xl sm:text-2xl text-torii font-bold tracking-widest mb-1.5">ありがとうございます</p>
+                    <p class="text-xs text-sumi-muted mb-4">Terima kasih atas doa restu dan kehadiran Anda.</p>
+                    <h3 class="font-japan text-2xl font-bold text-sumi mb-4">Kenji &amp; Sakura</h3>
+                    <p class="text-[11px] text-sumi-muted/70">Digital Invitation by Vespera Invitation</p>
+                </footer>
+            </div>
+        </main>
+    </div>
+
+    <!-- =====================================================================
+         3. AUDIO MP3 & TOMBOL PIRINGAN VINYL (PLAY/PAUSE ANIMATION)
+    ====================================================================== -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="First Love - Utada.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="music-toggle-btn" onclick="toggleMusic()" title="Putar / Jeda Musik"
+            class="fixed bottom-20 right-5 z-40 w-13 h-13 p-1 rounded-full bg-white border-2 border-torii shadow-xl flex items-center justify-center transition-transform hover:scale-110 cursor-pointer">
+        <div id="music-disc" class="w-11 h-11 rounded-full bg-gradient-to-tr from-stone-900 via-stone-700 to-stone-900 border border-kinpaku/70 flex items-center justify-center relative animate-spin-disc paused-spin">
+            <div class="w-4 h-4 rounded-full bg-torii border border-white"></div>
+        </div>
+        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <div class="w-6 h-6 rounded-full bg-white/90 border border-torii flex items-center justify-center text-torii shadow">
+                <svg id="icon-play" class="w-3.5 h-3.5 translate-x-[1px]" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <svg id="icon-pause" class="w-3.5 h-3.5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+            </div>
+        </div>
+    </button>
+
+    <!-- FLOATING BOTTOM NAV -->
+    <nav class="fixed bottom-4 left-1/2 lg:left-[72.5%] -translate-x-1/2 z-40 bg-white/90 backdrop-blur-md text-sumi border border-kinpaku/60 px-3 py-1.5 rounded-full shadow-xl flex items-center gap-1 sm:gap-2">
+        <a href="#sec-mempelai" class="px-2.5 py-1 rounded-full hover:bg-sakura-light text-[10px] sm:text-xs font-medium transition">Mempelai</a>
+        <a href="#sec-acara" class="px-2.5 py-1 rounded-full hover:bg-sakura-light text-[10px] sm:text-xs font-medium transition">Acara</a>
+        <a href="#sec-galeri" class="px-2.5 py-1 rounded-full hover:bg-sakura-light text-[10px] sm:text-xs font-medium transition">Galeri</a>
+        <a href="#sec-rsvp" class="px-2.5 py-1 rounded-full hover:bg-sakura-light text-[10px] sm:text-xs font-medium transition">Ucapan</a>
+        <a href="#sec-gift" class="px-2.5 py-1 rounded-full hover:bg-sakura-light text-[10px] sm:text-xs font-medium transition">Hadiah</a>
+    </nav>
+
+    <!-- LIGHTBOX MODAL -->
+    <div id="lightbox-modal" onclick="closeLightbox()" class="fixed inset-0 z-50 bg-black/85 hidden items-center justify-center p-4 backdrop-blur-sm">
+        <img id="lightbox-img" src="" alt="Preview" class="max-h-[85vh] max-w-full rounded-2xl shadow-2xl border-2 border-white">
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast-notification" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-sumi text-white px-5 py-2.5 rounded-full shadow-xl text-xs font-semibold opacity-0 pointer-events-none transition-all duration-300">
+        <span id="toast-message">Berhasil!</span>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT
+    ====================================================================== -->
+    <script>
+        // 1. PARSE NAMA TAMU (?to=Nama+Tamu)
+        (function initGuestName() {
+            const params = new URLSearchParams(window.location.search);
+            const guestParam = params.get('to') || params.get('tamu');
+            if (guestParam && guestParam.trim() !== '') {
+                const name = guestParam.trim();
+                document.getElementById('guest-name-display').textContent = name;
+                const input = document.getElementById('wish-name');
+                if (input) input.value = name;
+            }
+        })();
+
+        // 2. KELOPAK BUNGA SAKURA JATUH
+        let sakuraStarted = false;
+        function startSakuraPetals() {
+            if (sakuraStarted) return;
+            sakuraStarted = true;
+            const canvas = document.getElementById('sakura-canvas');
+            const ctx = canvas.getContext('2d');
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            const petals = [];
+            const count = width < 640 ? 25 : 40;
+            for (let i = 0; i < count; i++) {
+                petals.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height - height,
+                    size: Math.random() * 6 + 5,
+                    speedY: Math.random() * 0.9 + 0.6,
+                    speedX: Math.random() * 0.8 - 0.2,
+                    angle: Math.random() * Math.PI * 2,
+                    spin: (Math.random() - 0.5) * 0.03,
+                    opacity: Math.random() * 0.5 + 0.4
+                });
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, width, height);
+                for (let p of petals) {
+                    p.y += p.speedY;
+                    p.x += p.speedX + Math.sin(p.angle) * 0.5;
+                    p.angle += p.spin;
+                    if (p.y > height + 20) { p.y = -20; p.x = Math.random() * width; }
+                    if (p.x > width + 20) p.x = -20;
+
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.angle);
+                    ctx.globalAlpha = p.opacity;
+                    ctx.fillStyle = '#F7CAD2';
+                    ctx.beginPath();
+                    ctx.moveTo(0, -p.size);
+                    ctx.bezierCurveTo(p.size, -p.size * 0.5, p.size * 0.8, p.size * 0.8, 0, p.size);
+                    ctx.bezierCurveTo(-p.size * 0.8, p.size * 0.8, -p.size, -p.size * 0.5, 0, -p.size);
+                    ctx.fill();
+                    ctx.restore();
+                }
+                requestAnimationFrame(draw);
+            }
+            draw();
+        }
+
+        // 3. CUSTOM MP3 PLAYER
+        const bgMusic = document.getElementById('bg-music');
+        const musicDisc = document.getElementById('music-disc');
+        const iconPlay = document.getElementById('icon-play');
+        const iconPause = document.getElementById('icon-pause');
+        let isMusicPlaying = false;
+
+        function setMusicUI(playing) {
+            isMusicPlaying = playing;
+            if (playing) {
+                musicDisc.classList.remove('paused-spin');
+                iconPlay.classList.add('hidden');
+                iconPause.classList.remove('hidden');
+            } else {
+                musicDisc.classList.add('paused-spin');
+                iconPause.classList.add('hidden');
+                iconPlay.classList.remove('hidden');
+            }
+        }
+        function startMusic() {
+            if (!bgMusic) return;
+            bgMusic.play().then(() => setMusicUI(true)).catch(() => setMusicUI(false));
+        }
+        function stopMusic() {
+            if (!bgMusic) return;
+            bgMusic.pause();
+            setMusicUI(false);
+        }
+        function toggleMusic() {
+            isMusicPlaying ? stopMusic() : startMusic();
+        }
+// 4. BUKA UNDANGAN (TRANSISI PINTU GESER SHOJI)
+        function openInvitation() {
+            const cover = document.getElementById('welcome-cover');
+            cover.classList.add('doors-open');
+            document.body.classList.remove('overflow-hidden');
+            startMusic();
+            triggerScrollReveal();
+
+            setTimeout(() => {
+                cover.classList.add('doors-finished');
+            }, 1400);
+        }
+
+        // Jalankan kelopak sakura sejak awal halaman dibuka
+        window.addEventListener('DOMContentLoaded', () => {
+            startSakuraPetals();
+            triggerScrollReveal();
+        });
+
+        // 5. COUNTDOWN & GOOGLE CALENDAR
+        const weddingDate = new Date('2027-02-14T08:00:00+07:00').getTime();
+        function updateCountdown() {
+            const dist = weddingDate - new Date().getTime();
+            if (dist <= 0) return;
+            document.getElementById('cd-days').textContent = String(Math.floor(dist / 86400000)).padStart(2, '0');
+            document.getElementById('cd-hours').textContent = String(Math.floor((dist % 86400000) / 3600000)).padStart(2, '0');
+            document.getElementById('cd-minutes').textContent = String(Math.floor((dist % 3600000) / 60000)).padStart(2, '0');
+            document.getElementById('cd-seconds').textContent = String(Math.floor((dist % 60000) / 1000)).padStart(2, '0');
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        document.getElementById('gcal-link').href =
+            'https://calendar.google.com/calendar/render?action=TEMPLATE&text=The+Wedding+of+Kenji+%26+Sakura&dates=20270214T010000Z/20270214T070000Z';
+
+        // 6. COPY & TOAST
+        function copyText(text) {
+            navigator.clipboard.writeText(text);
+            showToast('Nomor rekening disalin!');
+        }
+        let toastTimer;
+        function showToast(msg) {
+            const t = document.getElementById('toast-notification');
+            document.getElementById('toast-message').textContent = msg;
+            t.classList.remove('opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.add('opacity-0'), 2500);
+        }
+
+        // 7. AUTO LIGHTBOX
+        function openLightbox(el) {
+            const img = el.querySelector('img');
+            if (img) {
+                document.getElementById('lightbox-img').src = img.src;
+                const m = document.getElementById('lightbox-modal');
+                m.classList.remove('hidden');
+                m.classList.add('flex');
+            }
+        }
+        function closeLightbox() {
+            const m = document.getElementById('lightbox-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        // 8. RSVP GOOGLE SHEETS (GANTI SCRIPT_URL SESUAI TAB BARU KLIEN)
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw1FMFocqVE_xU9ZuB7hoUqSHqwAVlxDnP480bmmGmaXBu513I4eKAFKwIycnSqW5QO/exec';
+        let wishesData = [];
+
+        async function loadWishes() {
+            const list = document.getElementById('wishes-list');
+            if (SCRIPT_URL === 'URL_WEB_APP_APPS_SCRIPT_ANDA') {
+                list.innerHTML = '<p class="text-center text-xs text-sumi-muted py-3">Masukkan SCRIPT_URL Google Sheets Anda untuk menampilkan ucapan.</p>';
+                return;
+            }
+            try {
+                const res = await fetch(SCRIPT_URL);
+                const rows = await res.json();
+                wishesData = (Array.isArray(rows) ? rows : []).map(r => ({
+                    name: r.name || 'Tamu',
+                    status: r.status || 'Hadir',
+                    msg: r.msg || '',
+                    time: r.waktu || ''
+                }));
+                renderWishes();
+            } catch (e) {
+                list.innerHTML = '<p class="text-center text-xs text-sumi-muted py-3">Belum ada ucapan.</p>';
+            }
+        }
+
+        function renderWishes() {
+            document.getElementById('wish-count').textContent = wishesData.length;
+            document.getElementById('wishes-list').innerHTML = wishesData.map(w => `
+                <div class="bg-white/80 p-3.5 rounded-2xl border border-sakura">
+                    <div class="flex justify-between items-center mb-1">
+                        <h4 class="font-semibold text-xs text-torii">${escapeHtml(w.name)}</h4>
+                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-sakura-light text-torii font-semibold">${escapeHtml(w.status)}</span>
+                    </div>
+                    <p class="text-xs text-sumi leading-relaxed">${escapeHtml(w.msg)}</p>
+                </div>
+            `).join('');
+        }
+
+        async function handleWishSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('wish-name').value.trim();
+            const status = document.getElementById('wish-attendance').value;
+            const msg = document.getElementById('wish-message').value.trim();
+            if (!name || !msg) return;
+
+            if (SCRIPT_URL !== 'URL_WEB_APP_APPS_SCRIPT_ANDA') {
+                await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({ name, status, msg }),
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    mode: 'no-cors'
+                });
+            }
+
+            wishesData.unshift({ name, status, msg, time: 'Baru saja' });
+            renderWishes();
+            document.getElementById('wish-message').value = '';
+            showToast('Terima kasih atas doa restunya!');
+        }
+
+        function escapeHtml(s) {
+            return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+        }
+
+        loadWishes();
+
+        // 9. SCROLL REVEAL
+        function triggerScrollReveal() {
+            const obs = new IntersectionObserver(entries => {
+                entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('active'); });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+        }
+        window.addEventListener('DOMContentLoaded', triggerScrollReveal);
+    </script>
+</body>
+</html>
