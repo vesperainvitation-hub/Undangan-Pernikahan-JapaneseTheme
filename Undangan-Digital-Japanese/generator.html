@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator Tamu — Kenji & Sakura (Vespera Invitation)</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Shippori+Mincho:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        washi: '#FAF6F0',
+                        torii: { DEFAULT: '#C83E37', dark: '#A32D27' },
+                        sakura: { DEFAULT: '#F2B8C2', light: '#FDE8EC' },
+                        sumi: { DEFAULT: '#2B2420', muted: '#6B5E56' },
+                        kinpaku: '#C9A66B'
+                    },
+                    fontFamily: {
+                        japan: ['"Shippori Mincho"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-washi text-sumi font-sans min-h-screen py-10 px-4">
+
+    <div class="max-w-lg mx-auto bg-white/90 border border-kinpaku/50 rounded-3xl shadow-xl p-6 sm:p-8">
+        <!-- Header -->
+        <div class="text-center mb-6">
+            <p class="text-[11px] uppercase tracking-[0.25em] text-torii font-semibold mb-1">Vespera Invitation</p>
+            <h1 class="font-japan text-2xl sm:text-3xl font-bold text-sumi">Generator Link Tamu</h1>
+            <p class="text-xs text-sumi-muted mt-1">Tema Japanese • Kenji &amp; Sakura</p>
+        </div>
+
+        <!-- Form Input -->
+        <div class="space-y-4">
+            <div>
+                <label class="block text-xs font-semibold text-sumi mb-1.5">URL Dasar Undangan</label>
+                <input type="text" id="base-url" value="https://undangan-pernikahan-japanesetheme.vercel.app"
+                       class="w-full px-4 py-2.5 rounded-xl bg-washi border border-kinpaku/50 text-xs text-sumi focus:outline-none focus:border-torii">
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold text-sumi mb-1.5">Nama Tamu Undangan</label>
+                <input type="text" id="guest-name" placeholder="Contoh: Budi Santoso & Partner"
+                       oninput="generateResult()"
+                       class="w-full px-4 py-2.5 rounded-xl bg-washi border border-kinpaku/50 text-sm text-sumi focus:outline-none focus:border-torii">
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold text-sumi mb-1.5">Link Undangan Khusus</label>
+                <div class="flex gap-2">
+                    <input type="text" id="result-link" readonly
+                           class="w-full px-3 py-2.5 rounded-xl bg-sakura-light/60 border border-sakura text-xs text-torii font-medium focus:outline-none">
+                    <button onclick="copyField('result-link', 'Link berhasil disalin!')"
+                            class="bg-torii hover:bg-torii-dark text-white text-xs font-semibold px-4 rounded-xl shrink-0 transition cursor-pointer">
+                        Salin
+                    </button>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold text-sumi mb-1.5">Teks Pengantar WhatsApp</label>
+                <textarea id="wa-message" rows="8" readonly
+                          class="w-full px-4 py-3 rounded-xl bg-washi border border-kinpaku/50 text-xs text-sumi leading-relaxed focus:outline-none"></textarea>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="grid grid-cols-2 gap-3 pt-2">
+                <button onclick="copyField('wa-message', 'Teks undangan disalin!')"
+                        class="w-full bg-sumi hover:bg-black text-white text-xs font-semibold py-3 rounded-xl transition cursor-pointer">
+                    Salin Teks WA
+                </button>
+                <button onclick="sendWhatsApp()"
+                        class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold py-3 rounded-xl transition cursor-pointer">
+                    Kirim via WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifikasi -->
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 bg-sumi text-white text-xs font-semibold px-5 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-300">
+        Berhasil disalin!
+    </div>
+
+    <script>
+        function generateResult() {
+            const baseUrl = document.getElementById('base-url').value.trim().replace(/\/+$/, '');
+            const guestName = document.getElementById('guest-name').value.trim() || 'Bapak/Ibu/Saudara/i';
+            const encodedName = encodeURIComponent(guestName);
+            const fullLink = `${baseUrl}/?to=${encodedName}`;
+
+            document.getElementById('result-link').value = fullLink;
+
+            const message = `Assalamu'alaikum Wr. Wb.
+Bismillahirahmanirrahim.
+
+Tanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i *${guestName}* untuk menghadiri acara pernikahan kami:
+
+*Kenji Takahashi & Sakura Aoyama*
+Minggu, 14 Februari 2027
+
+Berikut tautan undangan digital kami:
+${fullLink}
+
+Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
+
+Terima kasih.
+ありがとうございます
+
+Kami yang berbahagia,
+*Kenji & Sakura*`;
+
+            document.getElementById('wa-message').value = message;
+        }
+
+        function copyField(elementId, toastText) {
+            const el = document.getElementById(elementId);
+            el.select();
+            el.setSelectionRange(0, 99999);
+            navigator.clipboard.writeText(el.value);
+            showToast(toastText);
+        }
+
+        function sendWhatsApp() {
+            const text = document.getElementById('wa-message').value;
+            const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
+            window.open(url, '_blank');
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.remove('opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.add('opacity-0'), 2200);
+        }
+
+        // Inisialisasi awal saat halaman dibuka
+        generateResult();
+    </script>
+</body>
+</html>
